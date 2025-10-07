@@ -1,3 +1,4 @@
+#!/bin/bash
 echo "Annabel church"
 echo "699607"
 echo "Blue Honda"

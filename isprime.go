@@ -1,13 +1,19 @@
 package piscine
 
-func Sqrt(nb int) int {
-	if nb < 0 {
-		return 0
+func IsPrime(nb int) bool {
+	if nb <= 1 {
+		return false
 	}
-	for i := 0; i*i <= nb; i++ {
-		if i*i == nb {
-			return i
+	if nb == 2 {
+		return true
+	}
+	if nb%2 == 0 {
+		return false
+	}
+	for i := 3; i*i <= nb; i += 2 {
+		if nb%i == 0 {
+			return false
 		}
 	}
-	return 0
+	return true
 }

@@ -5,7 +5,6 @@ func LastRune(s string) rune {
 
 	for _, letter := range s {
 		count = letter
-
 	}
 	return count
 }

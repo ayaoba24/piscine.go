@@ -1,3 +1,5 @@
+package piscine
+
 func AtoiBase(s string, base string) int64 {
 	if !isBaseValid(base) {
 		return 0

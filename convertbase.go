@@ -15,7 +15,7 @@ func atoiBaseConvert(nbr string, base string) int {
 	for _, r := range nbr {
 		val := indexInBaseConvert(base, r)
 		if val == -1 {
-			return 0 // invalid char, but input is always valid per instructions
+			return 0
 		}
 		result = result*baseLen + val
 	}

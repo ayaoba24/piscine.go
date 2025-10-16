@@ -6,7 +6,6 @@ func AlphaCount(s string) int {
 		if (r >= 'A' && r <= 'Z') || (r >= 'a' && r <= 'z') {
 			count++
 		}
-
 	}
 	return count
 }

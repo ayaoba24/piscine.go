@@ -1,20 +1,23 @@
 package piscine
 
 func Index(s string, toFind string) int {
-	lenS = len(s)
-	lenF = len(toFind)
-	if lenF > lenS {
+	if toFind == "" {
+		return 0
+	}
+	len_of_s := len(s)
+	len_of_f := len(toFind)
+	if len_of_f > len_of_s {
 		return -1
 	}
-	for i := 0; i <= lenS-lenF; i++ {
+	for i := 0; i <= len_of_s-len_of_f; i++ {
 		j := 0
-		for j < lenF {
+		for j < len_of_f {
 			if s[i+j] != toFind[j] {
 				break
 			}
 			j++
 		}
-		if j == lenF {
+		if j == len_of_f {
 			return i
 		}
 	}

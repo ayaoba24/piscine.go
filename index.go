@@ -4,20 +4,20 @@ func Index(s string, toFind string) int {
 	if toFind == "" {
 		return 0
 	}
-	len_of_s := len(s)
-	len_of_f := len(toFind)
-	if len_of_f > len_of_s {
+	lenS := len(s)
+	lenF := len(toFind)
+	if lenF > lenS {
 		return -1
 	}
-	for i := 0; i <= len_of_s-len_of_f; i++ {
+	for i := 0; i <= lenS-lenF; i++ {
 		j := 0
-		for j < len_of_f {
+		for j < lenF {
 			if s[i+j] != toFind[j] {
 				break
 			}
 			j++
 		}
-		if j == len_of_f {
+		if j == lenF {
 			return i
 		}
 	}

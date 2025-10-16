@@ -112,4 +112,3 @@ func main() {
 
 	printString(result)
 }
-

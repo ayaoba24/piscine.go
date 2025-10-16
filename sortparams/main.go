@@ -13,8 +13,6 @@ func printLine(s string) {
 	z01.PrintRune('\n')
 }
 
-// compareASCII compares two strings lexicographically by ASCII values.
-// Returns true if s1 > s2 (meaning s1 should come after s2).
 func compareASCII(s1, s2 string) bool {
 	i := 0
 	for i < len(s1) && i < len(s2) {
@@ -29,9 +27,7 @@ func compareASCII(s1, s2 string) bool {
 }
 
 func main() {
-	args := os.Args[1:] // exclude program name
-
-	// Bubble sort
+	args := os.Args[1:]
 	n := len(args)
 	for i := 0; i < n-1; i++ {
 		for j := 0; j < n-1-i; j++ {

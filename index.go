@@ -1,7 +1,6 @@
 package piscine
 
 func Index(s string, toFind string) int {
-
 	lenS = len(s)
 	lenF = len(toFind)
 	if lenF > lenS {

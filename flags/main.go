@@ -1,114 +1,90 @@
 package main
 
 import (
+	"fmt"
 	"os"
-
-	"github.com/01-edu/z01"
 )
 
-func printRune(r rune) {
-	z01.PrintRune(r)
-}
-
-func printString(s string) {
-	for _, r := range s {
-		printRune(r)
+func Index(s string, toFind string) int {
+	if len(toFind) == 0 {
+		return 0
 	}
-	printRune('\n')
-}
-
-func printHelp() {
-	printString("--insert")
-	printString("  -i")
-	printRune('\t')
-	printRune(' ')
-	printString("This flag inserts the string into the string passed as argument.")
-	printString("--order")
-	printString("  -o")
-	printRune('\t')
-	printRune(' ')
-	printString("This flag will behave like a boolean, if it is called it will order the argument.")
-}
-
-func startsWith(s, prefix string) bool {
-	if len(s) < len(prefix) {
-		return false
+	if len(s) == 0 {
+		return -1
 	}
-	for i := 0; i < len(prefix); i++ {
-		if s[i] != prefix[i] {
-			return false
-		}
-	}
-	return true
-}
-
-func sliceAfter(s, prefix string) string {
-	return s[len(prefix):]
-}
-
-func sortStringASCII(s string) string {
-	runes := []rune(s)
-	n := len(runes)
-	for i := 0; i < n-1; i++ {
-		for j := 0; j < n-1-i; j++ {
-			if runes[j] > runes[j+1] {
-				runes[j], runes[j+1] = runes[j+1], runes[j]
+	for i := 0; i < len(s); i++ {
+		if s[i] == toFind[0] {
+			if len(toFind) == 1 {
+				return i
+			}
+			if len(s[i:]) >= len(toFind) {
+				if s[i:i+len(toFind)] == toFind {
+					return i
+				}
 			}
 		}
 	}
-	return string(runes)
+	return -1
+}
+
+func printHelp() {
+	fmt.Println("--insert")
+	fmt.Println("  -i")
+	fmt.Println("\t This flag inserts the string into the string passed as argument.")
+	fmt.Println("--order")
+	fmt.Println("  -o")
+	fmt.Println("\t This flag will behave like a boolean, if it is called it will order the argument.")
 }
 
 func main() {
 	args := os.Args[1:]
 
+	// Check for help flag or no arguments
 	if len(args) == 0 {
 		printHelp()
 		return
 	}
-
-	insertStr := ""
-	orderFlag := false
-	mainStrFound := false
-	mainStr := ""
 
 	for _, arg := range args {
 		if arg == "--help" || arg == "-h" {
 			printHelp()
 			return
 		}
+	}
 
-		if startsWith(arg, "--insert=") {
-			insertStr = sliceAfter(arg, "--insert=")
-			continue
-		}
-		if startsWith(arg, "-i=") {
-			insertStr = sliceAfter(arg, "-i=")
-			continue
-		}
+	var insertValue string
+	var order bool
+	var mainString string
 
-		if arg == "--order" || arg == "-o" {
-			orderFlag = true
-			continue
-		}
-
-		if !mainStrFound {
-			// Accept even empty string as mainStr
-			mainStr = arg
-			mainStrFound = true
+	// Parse flags and extract values
+	for _, arg := range args {
+		if Index(arg, "--insert=") == 0 {
+			insertValue = arg[9:] // Skip "--insert="
+		} else if Index(arg, "-i=") == 0 {
+			insertValue = arg[3:] // Skip "-i="
+		} else if arg == "--order" || arg == "-o" {
+			order = true
+		} else if len(arg) > 0 && arg[0] != '-' {
+			mainString = arg
 		}
 	}
 
-	if !mainStrFound {
-		printHelp()
-		return
+	// Combine main string with insert value
+	result := mainString + insertValue
+
+	// Sort if order flag is present
+	if order {
+		runes := []rune(result)
+		// Bubble sort
+		for i := 0; i < len(runes)-1; i++ {
+			for j := i + 1; j < len(runes); j++ {
+				if runes[i] > runes[j] {
+					runes[i], runes[j] = runes[j], runes[i]
+				}
+			}
+		}
+		result = string(runes)
 	}
 
-	result := mainStr + insertStr
-
-	if orderFlag {
-		result = sortStringASCII(result)
-	}
-
-	printString(result)
+	fmt.Println(result)
 }

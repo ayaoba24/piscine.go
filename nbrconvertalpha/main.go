@@ -6,53 +6,66 @@ import (
 	"github.com/01-edu/z01"
 )
 
-func printRune(r rune) {
-	z01.PrintRune(r)
+func PerfAtoi(s string) int {
+	var i int = 0
+	for _, c := range s {
+		if !(c >= '0' && c <= '9') {
+			return 0
+		}
+		i = i*10 + int(c-'0')
+	}
+	return i
 }
 
-// atoi converts string to int, returns (int, success)
-func atoi(s string) (int, bool) {
-	n := 0
-	if len(s) == 0 {
-		return 0, false
+func Atoi(s string) int {
+	var i int = 0
+	if len(s) == 0 || s == "-" || s == "+" {
+		return i
 	}
-	for _, r := range s {
-		if r < '0' || r > '9' {
-			return 0, false
+	for _, c := range s {
+		if !((c >= '0' && c <= '9') || c == '-' || c == '+') {
+			return i
 		}
-		n = n*10 + int(r-'0')
 	}
-	return n, true
+	if s[0] == '-' && s[1] == '-' {
+		return i
+	}
+	if s[0] == '-' && len(s) != 1 {
+		s = s[1:]
+		i = PerfAtoi(s)
+		i = -i
+	} else if s[0] == '+' && len(s) != 1 {
+		s = s[1:]
+		i = PerfAtoi(s)
+	} else {
+		i = PerfAtoi(s)
+	}
+	return i
 }
 
 func main() {
 	args := os.Args[1:]
-	upper := false
-
-	if len(args) > 0 && args[0] == "--upper" {
-		upper = true
-		args = args[1:]
+	caps := false
+	if len(args) == 0 {
+		return
 	}
-
-	printed := false
-	for _, arg := range args {
-		n, ok := atoi(arg)
-		if !ok || n < 1 || n > 26 {
-			printRune(' ')
-			printed = true
+	if args[0] == "--upper" {
+		caps = true
+	}
+	for i, arg := range args {
+		if i == 0 && caps {
 			continue
 		}
-		var letter rune
-		if upper {
-			letter = rune('A' + n - 1)
+		char_int := Atoi(arg)
+		if char_int == 0 || char_int > 26 {
+			z01.PrintRune(' ')
 		} else {
-			letter = rune('a' + n - 1)
+			if caps {
+				z01.PrintRune(rune(char_int + 'A' - 1))
+			} else {
+				z01.PrintRune(rune(char_int + 'a' - 1))
+			}
 		}
-		printRune(letter)
-		printed = true
 	}
-
-	if printed {
-		printRune('\n')
-	}
+	z01.PrintRune('\n')
 }

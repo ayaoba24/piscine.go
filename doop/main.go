@@ -16,7 +16,7 @@ func Atoi(str string) (int, bool) {
 	sign := 1
 	start := 0
 	switch str[0] {
-case '-':
+	case '-':
 		sign = -1
 		start = 1
 	case '+':

@@ -14,5 +14,5 @@ func FoodDeliveryTime(order string) int {
 	if f, ok := menu[order]; ok {
 		return f.preptime
 	}
-	return -1
+	return 404
 }

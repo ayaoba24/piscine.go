@@ -15,10 +15,11 @@ func Atoi(str string) (int, bool) {
 	result := 0
 	sign := 1
 	start := 0
-	if str[0] == '-' {
+	switch str[0] {
+case '-':
 		sign = -1
 		start = 1
-	} else if str[0] == '+' {
+	case '+':
 		start = 1
 	}
 	if start >= len(str) {

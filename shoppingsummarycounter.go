@@ -6,7 +6,7 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	word := ""
 	for _, ch := range str {
 		if ch == ' ' {
-			if word != "" {
+			if word != "" { // only count if word is not empty
 				result[word]++
 				word = ""
 			}

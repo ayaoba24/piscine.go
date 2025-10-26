@@ -18,5 +18,3 @@ func LoafOfBread(str string) string {
 	// If string is valid, return it unchanged (or process it later)
 	return str
 }
-
-

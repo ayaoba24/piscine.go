@@ -5,8 +5,10 @@ func ShoppingSummaryCounter(str string) map[string]int {
 
 	word := ""
 	for _, ch := range str {
-		if ch == ' ' {
-			if word != "" { // only count if word is not empty
+		// Treat both spaces and tabs/newlines as separators
+		if ch == ' ' || ch == '\t' || ch == '\n' {
+			// only count if the word isn't empty
+			if word != "" {
 				result[word]++
 				word = ""
 			}
@@ -15,7 +17,7 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		}
 	}
 
-	// handle the last word if there’s no trailing space
+	// handle the last word if string doesn't end with space
 	if word != "" {
 		result[word]++
 	}

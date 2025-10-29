@@ -1,16 +1,16 @@
 package piscine
 
-type Element struct {
+type NodeL struct {
 	Data interface{}
-	Next *Element
+	Next *NodeL
 }
 
-type LinkedList struct {
-	Head *Element
-	Tail *Element
+type List struct {
+	Head *NodeL
+	Tail *NodeL
 }
 
-func ListSize(l *LinkedList) int {
+func ListSize(l *List) int {
 	count := 0
 	current := l.Head
 

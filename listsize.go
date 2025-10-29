@@ -21,4 +21,3 @@ func ListSize(l *LinkedList) int {
 
 	return count
 }
-

@@ -1,36 +1,34 @@
 package piscine
 
 type TreeNode struct {
-	Data   string
-	Left   *TreeNode
-	Right  *TreeNode
-	Parent *TreeNode
+	Left, Right, Parent *TreeNode
+	Data                string
 }
 
 func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 	if root == nil {
-		return &TreeNode{
-			Data: data,
-		}
+		return &TreeNode{Data: data}
 	}
+
 	if data < root.Data {
-		if root.Left == nil {
-			root.Left = &TreeNode{
-				Data:   data,
-				Parent: root,
-			}
-		} else {
-			BTreeInsertData(root.Left, data)
-		}
+		child := BTreeInsertData(root.Left, data)
+		root.Left = child
+		child.Parent = root
 	} else {
-		if root.Right == nil {
-			root.Right = &TreeNode{
-				Data:   data,
-				Parent: root,
-			}
-		} else {
-			BTreeInsertData(root.Right, data)
-		}
+		child := BTreeInsertData(root.Right, data)
+		root.Right = child
+		child.Parent = root
 	}
+
 	return root
 }
+
+// func PrintTree(root *TreeNode) {
+// 	if root == nil {
+// 		return
+// 	}
+
+// 	fmt.Println(root.Data)
+// 	PrintTree(root.Left)
+// 	PrintTree(root.Right)
+// }
